@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>旺仔 · 网页版</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/textures.js"></script>
+  <script defer src="share.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <img class="fallback" src="assets/neutral-preview.webp" width="960" height="960" alt="">
+    <canvas aria-label="可抚摸和拉扯的旺仔" role="img"></canvas>
+    <h1 class="dog-name"><button type="button" aria-label="旺仔，打开分享和声音设置" aria-haspopup="dialog"><img src="assets/wangzai-lettering.svg" width="504" height="246" alt="" draggable="false"></button></h1>
+  </main>
+  <dialog class="share" aria-labelledby="share-title">
+    <div class="share-heading">
+      <h2 id="share-title">分享旺仔</h2>
+      <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    </div>
+    <video controls playsinline preload="none" poster="share/wangzai-poster.jpg" aria-label="旺仔的互动演示">
+      <source src="share/wangzai.mp4" type="video/mp4">
+    </video>
+    <div class="share-actions">
+      <a href="share/wangzai-poster.jpg" download="旺仔-表情海报.jpg">保存表情海报</a>
+      <a href="share/wangzai.mp4" download="旺仔-动态分享.mp4">保存动态短片</a>
+    </div>
+    <div class="share-options">
+      <div class="sound-controls">
+        <label class="sound-option"><input type="checkbox" name="sound">互动音效</label>
+        <button type="button" class="sound-test">试听音效</button>
+      </div>
+      <a class="version-link" href="mobile.html">打开手机版</a>
+    </div>
+    <p class="sound-result" role="status" hidden></p>
+  </dialog>
+</body>
+</html>
