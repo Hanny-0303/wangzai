@@ -17,6 +17,7 @@
     closed: "assets/sound-closed.wav",
     wink: "assets/sound-wink.wav",
   };
+  const audioVersion = "soft-1";
   const buffers = new Map();
   const pending = [];
   let context;
@@ -59,9 +60,14 @@
     }
   }
 
+  function clipSource(kind) {
+    return `${clips[kind]}?v=${audioVersion}`;
+  }
+
   async function playMedia(kind) {
     media ??= new Audio();
-    if (media.getAttribute("src") !== clips[kind]) media.src = clips[kind];
+    const src = clipSource(kind);
+    if (media.getAttribute("src") !== src) media.src = src;
     else media.currentTime = 0;
     await media.play();
     return true;
@@ -69,7 +75,7 @@
 
   function loadBuffer(kind) {
     if (!buffers.has(kind)) {
-      buffers.set(kind, fetch(clips[kind])
+      buffers.set(kind, fetch(clipSource(kind))
         .then(response => {
           if (!response.ok) throw new Error("Sound unavailable");
           return response.arrayBuffer();
