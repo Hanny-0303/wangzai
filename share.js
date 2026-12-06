@@ -7,17 +7,16 @@
   const settingsKey = "wangzai-sound";
   const clips = {
     pet: "assets/sound-pet.wav",
-    spring: "assets/sound-preview.wav",
-    smile: "assets/sound-smile.wav",
-    laugh: "assets/sound-laugh.wav",
-    surprised: "assets/sound-surprised.wav",
-    scared: "assets/sound-scared.wav",
-    angry: "assets/sound-angry.wav",
-    wince: "assets/sound-wince.wav",
-    closed: "assets/sound-closed.wav",
-    wink: "assets/sound-wink.wav",
+    spring: "assets/soft-touch/spring.wav",
+    smile: "assets/soft-touch/smile.wav",
+    laugh: "assets/soft-touch/laugh.wav",
+    surprised: "assets/soft-touch/surprised.wav",
+    scared: "assets/soft-touch/scared.wav",
+    angry: "assets/soft-touch/angry.wav",
+    wince: "assets/soft-touch/wince.wav",
+    closed: "assets/soft-touch/closed.wav",
+    wink: "assets/soft-touch/wink.wav",
   };
-  const audioVersion = "gummy-1";
   const buffers = new Map();
   const pending = [];
   let context;
@@ -60,13 +59,9 @@
     }
   }
 
-  function clipSource(kind) {
-    return `${clips[kind]}?v=${audioVersion}`;
-  }
-
   async function playMedia(kind) {
     media ??= new Audio();
-    const src = clipSource(kind);
+    const src = clips[kind];
     if (media.getAttribute("src") !== src) media.src = src;
     else media.currentTime = 0;
     await media.play();
@@ -75,7 +70,7 @@
 
   function loadBuffer(kind) {
     if (!buffers.has(kind)) {
-      buffers.set(kind, fetch(clipSource(kind))
+      buffers.set(kind, fetch(clips[kind])
         .then(response => {
           if (!response.ok) throw new Error("Sound unavailable");
           return response.arrayBuffer();

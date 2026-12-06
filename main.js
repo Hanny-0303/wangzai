@@ -22,8 +22,8 @@
   ]);
   let soundedExpression = frames.neutral;
 
-  function soundExpression(expression) {
-    if (expression === soundedExpression) return;
+  function soundExpression(expression, retrigger = false) {
+    if (!retrigger && expression === soundedExpression) return;
     soundedExpression = expression;
     const cue = expressionCues.get(expression);
     if (cue) globalThis.wangzaiSounds.play(cue, 0, touchPointer !== null);
@@ -490,6 +490,7 @@
     if (!grip.moved && distance === 0) return;
     if (!grip.moved) {
       grip.moved = true;
+      soundedExpression = frames.neutral;
       grip.started = now;
       blush = { u: grip.anchor.u, v: grip.anchor.v, start: now, release: null };
     }
@@ -565,7 +566,7 @@
       const end = now + (repeat ? 660 : 155);
       reaction = { face, follow: face, until: end, end };
       lastTapAt = now;
-      soundExpression(face);
+      soundExpression(face, true);
     }
     grip = null;
     if (canvas.hasPointerCapture(released.id)) canvas.releasePointerCapture(released.id);
