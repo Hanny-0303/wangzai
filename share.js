@@ -17,7 +17,7 @@
     closed: "assets/sound-closed.wav",
     wink: "assets/sound-wink.wav",
   };
-  const audioVersion = "soft-1";
+  const audioVersion = "gummy-1";
   const buffers = new Map();
   const pending = [];
   let context;
