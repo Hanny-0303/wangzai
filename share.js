@@ -6,16 +6,16 @@
   const soundResult = dialog.querySelector(".sound-result");
   const settingsKey = "wangzai-sound";
   const clips = {
-    pet: "assets/sound-pet.wav",
-    spring: "assets/soft-touch/spring.wav",
-    smile: "assets/soft-touch/smile.wav",
-    laugh: "assets/soft-touch/laugh.wav",
-    surprised: "assets/soft-touch/surprised.wav",
-    scared: "assets/soft-touch/scared.wav",
-    angry: "assets/soft-touch/angry.wav",
-    wince: "assets/soft-touch/wince.wav",
-    closed: "assets/soft-touch/closed.wav",
-    wink: "assets/soft-touch/wink.wav",
+    pet: "assets/expression-voices/pet.wav",
+    spring: "assets/expression-voices/spring.wav",
+    smile: "assets/expression-voices/smile.wav",
+    laugh: "assets/expression-voices/laugh.wav",
+    surprised: "assets/expression-voices/surprised.wav",
+    scared: "assets/expression-voices/scared.wav",
+    angry: "assets/expression-voices/angry.wav",
+    wince: "assets/expression-voices/wince.wav",
+    closed: "assets/expression-voices/closed.wav",
+    wink: "assets/expression-voices/wink.wav",
   };
   const buffers = new Map();
   const pending = [];
