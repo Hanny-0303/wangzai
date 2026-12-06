@@ -9,6 +9,25 @@
     frames.left, frames.upLeft, frames.up, frames.upRight,
   ];
   const pettingFrame = frames.upRight + 1;
+  const expressionCues = new Map([
+    [frames.smile, "smile"],
+    [frames.laugh, "laugh"],
+    [frames.surprised, "surprised"],
+    [frames.scared, "scared"],
+    [frames.angry, "angry"],
+    [frames.wince, "wince"],
+    [frames.closed, "closed"],
+    [frames.wink, "wink"],
+    [pettingFrame, "pet"],
+  ]);
+  let soundedExpression = frames.neutral;
+
+  function soundExpression(expression) {
+    if (expression === soundedExpression) return;
+    soundedExpression = expression;
+    const cue = expressionCues.get(expression);
+    if (cue) globalThis.wangzaiSounds.play(cue, 0, touchPointer !== null);
+  }
 
   const GRID = 60;
   const SIDE = GRID + 1;
@@ -300,7 +319,6 @@
       strokes.edge = projected;
       strokes.turnAt = now;
       if (++strokes.reversals >= 3) {
-        if (now >= pettedUntil) globalThis.wangzaiSounds.play("pet", 0, touchPointer !== null);
         pettedUntil = now + PETTING_LINGER;
         latestStroke = now;
         swayTarget = strokes.direction * (axis.x < 0 ? -1 : 1) * Math.max(0.45, Math.abs(axis.x)) * 0.060;
@@ -536,6 +554,7 @@
       reaction = { face, follow: repeat ? frames.laugh : frames.smile, until: now + 275, end: now + (repeat ? 840 : 650) };
       if (event?.type === "pointerup") {
         lastPullAt = now;
+        soundExpression(face);
         globalThis.wangzaiSounds.play("spring", Math.hypot(field.x, field.y) / MAX_PULL);
       }
     } else if (event?.type === "pointerup" && grip.mode !== "pet" && !grip.slid) {
@@ -546,7 +565,7 @@
       const end = now + (repeat ? 660 : 155);
       reaction = { face, follow: face, until: end, end };
       lastTapAt = now;
-      globalThis.wangzaiSounds.play("blink");
+      soundExpression(face);
     }
     grip = null;
     if (canvas.hasPointerCapture(released.id)) canvas.releasePointerCapture(released.id);
@@ -650,6 +669,7 @@
     } else if (reaction) {
       desired = now < reaction.until ? reaction.face : reaction.follow;
     }
+    soundExpression(desired);
     transition.amount = Math.max(0, Math.min(1, (now - transition.start) / 90));
     if (desired !== transition.to) {
       transition.from = transition.amount < 0.5 ? transition.from : transition.to;
